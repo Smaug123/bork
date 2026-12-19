@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  ci:
+  syntax-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,7 +28,7 @@ jobs:
 
   all-required-checks-complete:
     if: ${{ always() }}
-    needs: [ci]
+    needs: [syntax-checks]
     runs-on: ubuntu-latest
     steps:
       - uses: G-Research/common-actions/check-required-lite@2b7dc49cb14f3344fbe6019c14a31165e258c059
